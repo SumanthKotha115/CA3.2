@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>☕ JS Café - Learning Playground</title>
+<style>
+  body { font-family: Arial; background: #f9f0e1; padding: 20px; }
+  h1 { color: #6b4226; text-align: center; }
+  h2 { color: #c97b58; margin-top: 25px; }
+  button, input { margin: 5px 0; padding: 5px 10px; border-radius: 5px; border: none; cursor: pointer; }
+  button { background-color: #c97b58; color: #fff; }
+  button:hover { background-color: #e3966c; }
+  input { border: 1px solid #aaa; border-radius: 5px; padding: 5px; }
+  .section { background: #fff3e6; padding: 15px; border-radius: 10px; margin-top: 20px; }
+  ul { margin: 5px 0 20px 20px; }
+  .loop-box { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .loop-box div { background: #f2d8c1; padding: 5px 10px; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<h1>☕ JS Café - Core JS Revision</h1>
+
+<!-- 1️⃣ Greeting & Variables -->
+<div class="section">
+  <h2>1️⃣ Welcome to the Café</h2>
+  <button onclick="greetCustomer()">Greet Customer</button>
+  <p id="greeting"></p>
+</div>
+
+<!-- 2️⃣ Menu (Variables & Loops) -->
+<div class="section">
+  <h2>2️⃣ Café Menu</h2>
+  <button onclick="showMenu()">Show Menu</button>
+  <ul id="menuList"></ul>
+</div>
+
+<!-- 3️⃣ Place Order (Functions & Conditionals) -->
+<div class="section">
+  <h2>3️⃣ Place Your Order</h2>
+  <input type="text" id="orderInput" placeholder="Enter item name">
+  <button onclick="addOrder()">Add Order</button>
+  <p id="orderStatus"></p>
+  <ul id="orderList"></ul>
+</div>
+
+<!-- 4️⃣ Bill & Payment (Functions + Operators) -->
+<div class="section">
+  <h2>4️⃣ Process Bill</h2>
+  <button onclick="processBill()">Process Bill</button>
+  <p id="totalBill"></p>
+</div>
+
+<!-- 5️⃣ Combos (Nested Loops) -->
+<div class="section">
+  <h2>5️⃣ Suggested Combos</h2>
+  <button onclick="showCombos()">Show Combos</button>
+  <div class="loop-box" id="comboList"></div>
+</div>
+
+<script>
+  // ========================
+  // Variables & Data Types
+  // ========================
+  let cafeName = "JS Café";
+  let orders = [];
+  let totalOrders = 0;
+
+  let menuItems = ["Coffee", "Tea", "Sandwich", "Cake"];
+  let menuPrices = [5, 3, 7, 4];
+
+  // ========================
+  // Greeting (Function)
+  // ========================
+  function greetCustomer() {
+    let customerName = "Alice";
+    document.getElementById('greeting').textContent = "Hello " + customerName + "! Welcome to " + cafeName + ".";
+  }
+
+  // ========================
+  // Show Menu (Loop)
+  // ========================
+  function showMenu() {
+    let menuList = document.getElementById('menuList');
+    menuList.innerHTML = '';
+    for(let i=0; i<menuItems.length; i++){
+      let li = document.createElement('li');
+      li.textContent = menuItems[i] + " - $" + menuPrices[i];
+      menuList.appendChild(li);
+    }
+  }
+
+  // ========================
+  // Place Order (Function + Conditionals)
+  // ========================
+  function addOrder() {
+    let input = document.getElementById('orderInput').value.trim();
+    let status = "";
+    let found = false;
+
+    for(let i=0; i<menuItems.length; i++){
+      if(menuItems[i].toLowerCase() === input.toLowerCase()){
+        found = true;
+        orders.push(menuItems[i]);
+        totalOrders++;
+        status = "✅ " + menuItems[i] + " added to your order!";
+        break;
+      }
+    }
+
+    if(!found) status = "❌ Item not available.";
+
+    document.getElementById('orderStatus').textContent = status;
+
+    // Show current orders
+    let orderList = document.getElementById('orderList');
+    orderList.innerHTML = '';
+    for(let i=0; i<orders.length; i++){
+      let li = document.createElement('li');
+      li.textContent = orders[i];
+      orderList.appendChild(li);
+    }
+    document.getElementById('orderInput').value = '';
+  }
+
+  // ========================
+  // Process Bill (Function + Operators)
+  // ========================
+  function processBill() {
+    let total = 0;
+    for(let i=0; i<orders.length; i++){
+      for(let j=0; j<menuItems.length; j++){
+        if(orders[i] === menuItems[j]){
+          total += menuPrices[j];
+        }
+      }
+    }
+
+    // Add tip
+    total += 2;
+
+    document.getElementById('totalBill').textContent = "💰 Total Bill: $" + total + " (including $2 tip)";
+  }
+
+  // ========================
+  // Nested Loops - Combos
+  // ========================
+  function showCombos() {
+    let comboList = document.getElementById('comboList');
+    comboList.innerHTML = '';
+    let mainItems = ["Coffee", "Tea"];
+    let sideItems = ["Cake", "Sandwich"];
+
+    for(let i=0; i<mainItems.length; i++){
+      for(let j=0; j<sideItems.length; j++){
+        let div = document.createElement('div');
+        div.textContent = mainItems[i] + " + " + sideItems[j];
+        comboList.appendChild(div);
+      }
+    }
+  }
+
+</script>
+</body>
+</html>
